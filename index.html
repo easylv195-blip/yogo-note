@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17181b" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="用語ノート">
+  <title>用語ノート</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <button id="btn-genre" class="genre-chip" type="button" aria-haspopup="dialog">
+        <span class="genre-label">ジャンル</span><span id="genre-name">…</span>
+      </button>
+      <span id="position" class="position" aria-label="現在の位置"></span>
+      <button id="btn-menu" class="icon-btn" type="button" aria-label="メニュー" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </header>
+
+    <main id="note" class="note" aria-live="off"></main>
+
+    <div id="start" class="start" hidden>
+      <button id="btn-start" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5.5v13l11-6.5z"/></svg>
+        <span id="start-label">再生をはじめる</span>
+      </button>
+      <p id="start-sub"></p>
+    </div>
+
+    <footer class="player">
+      <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+      <div class="controls">
+        <button id="btn-mute" class="side-btn" type="button" aria-pressed="false" aria-label="消音">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/><path class="cross" d="M15.5 9.5l5 5m0-5l-5 5"/></svg>
+        </button>
+        <button id="btn-prev" class="skip-btn" type="button" aria-label="前の用語">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M18.5 6v12L9 12z"/><path d="M6.5 6v12"/></svg>
+        </button>
+        <button id="btn-play" class="play-btn" type="button" aria-label="再生">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill icon-play" d="M8 5.5v13l11-6.5z"/><path class="fill icon-pause" d="M7 5.5h3.5v13H7zm6.5 0H17v13h-3.5z"/></svg>
+        </button>
+        <button id="btn-next" class="skip-btn" type="button" aria-label="次の用語">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M5.5 6v12L15 12z"/><path d="M17.5 6v12"/></svg>
+        </button>
+        <button id="btn-speed" class="side-btn speed" type="button" aria-label="読み上げの速さ">1×</button>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="menu" aria-labelledby="menu-title">
+    <div class="menu-head">
+      <h2 id="menu-title">メニュー</h2>
+      <button id="btn-close" class="icon-btn" type="button" aria-label="閉じる">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <section>
+      <h3>再生する順番</h3>
+      <div class="choice" role="group" aria-label="再生する順番">
+        <button type="button" data-shuffle="0">順番どおり</button>
+        <button type="button" data-shuffle="1">シャッフル</button>
+      </div>
+    </section>
+    <section>
+      <h3>ジャンル</h3>
+      <p class="hint">チェックしたジャンルを繰り返し再生します。用語を選ぶと、そこから再生します。</p>
+      <div id="genre-list"></div>
+    </section>
+    <section>
+      <h3>操作</h3>
+      <p class="hint">ノートの各部分をタップすると、そこから読み直します。左右にスワイプで前後の用語へ。<br>キーボード：スペース＝再生／停止、← →＝前後の用語、M＝消音。</p>
+    </section>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <audio id="audio" preload="auto"></audio>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

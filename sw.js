@@ -1,7 +1,7 @@
 // 電波がなくても動くようにするための仕組み（サービスワーカー）。
 // ・アプリ本体とノートのデータ：通信できれば最新を取り、できなければ端末に保存した分を使う
 // ・音声：端末に保存した分があればそれを使う（保存はアプリ側が行う）
-// '9b91bfcb77' と ["./","app.js","icon.svg","manifest.webmanifest","style.css","data/library.json"] は tools/build.mjs が書き換える。
+// 'b4e1f6a841' と ["./","app.js","icon.svg","manifest.webmanifest","style.css","data/library.json"] は tools/build.mjs が書き換える。
 const BUILD = '__BUILD__';
 const SHELL_FILES = '__SHELL__';
 const SHELL = `yogo-shell-${BUILD}`;

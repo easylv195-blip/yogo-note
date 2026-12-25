@@ -63,6 +63,20 @@
       </button>
     </div>
     <section>
+      <h3>読み上げる範囲</h3>
+      <div id="presets" class="presets" role="group" aria-label="よく使う組み合わせ"></div>
+      <div id="section-list" class="checks"></div>
+    </section>
+    <section>
+      <h3>答えを読むまでの時間</h3>
+      <div class="stepper">
+        <button id="delay-minus" type="button" aria-label="1秒短く">−</button>
+        <output id="delay-out" aria-live="polite">4秒</output>
+        <button id="delay-plus" type="button" aria-label="1秒長く">＋</button>
+      </div>
+      <p class="hint">問題を読み終えてから、答えを読みはじめるまでの考える時間です。</p>
+    </section>
+    <section>
       <h3>再生する順番</h3>
       <div class="choice" role="group" aria-label="再生する順番">
         <button type="button" data-shuffle="0">順番どおり</button>

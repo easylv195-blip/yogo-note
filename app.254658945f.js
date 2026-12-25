@@ -523,7 +523,8 @@ function toast(message) {
 // ---- 起動 --------------------------------------------------------------------
 async function init() {
   try {
-    const res = await fetch('data/library.json');
+    // ノートのデータの場所は index.html が指している（版ごとに名前が変わる）
+    const res = await fetch($('meta[name="yogo-library"]')?.content ?? 'data/library.json');
     if (!res.ok) throw new Error(String(res.status));
     lib = await res.json();
   } catch {
@@ -550,6 +551,7 @@ async function init() {
   $('#start-sub').textContent = `「${current().term}」から・全${order.length}語`;
   $('#start').hidden = false;
 
+  $('#version-line').textContent = `版 ${$('meta[name="yogo-version"]')?.content ?? '-'}`;
   dropOldAudio();
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
